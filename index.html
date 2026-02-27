@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مش‌نت | شبکه محلی آفلاین</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a73e8">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🕸️ مش‌نت</h1>
+            <p class="subtitle">شبکه محلی بدون اینترنت</p>
+        </header>
+
+        <!-- وضعیت اتصال -->
+        <div class="status-card">
+            <div class="status-row">
+                <span>🆔 شناسه من:</span>
+                <span id="my-id" class="highlight">در حال دریافت...</span>
+                <button id="copyIdBtn" class="icon-btn" onclick="copyMyId()" title="کپی">📋</button>
+            </div>
+            <div class="status-row">
+                <span>📶 وضعیت شبکه:</span>
+                <span id="network-status" class="badge offline">آفلاین</span>
+            </div>
+            <div class="status-row">
+                <span>👥 کاربران متصل:</span>
+                <span id="user-count" class="badge">0</span>
+            </div>
+        </div>
+
+        <!-- بخش اتصال -->
+        <div class="section">
+            <h2>🔌 اتصال به شبکه</h2>
+            <div class="form-group">
+                <label>نام نمایشی:</label>
+                <input type="text" id="username" placeholder="مثلاً: علی" value="کاربر">
+            </div>
+            <button id="joinNetworkBtn" class="btn primary full">➕ ورود به شبکه محلی</button>
+
+            <div class="divider"><span>یا</span></div>
+
+            <div class="form-group">
+                <label>اتصال مستقیم با شناسه:</label>
+                <div class="input-group">
+                    <input type="text" id="peerIdInput" placeholder="شناسه فرد مورد نظر">
+                    <button id="connectDirectBtn" class="btn secondary">🔗 اتصال</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- لیست کاربران -->
+        <div class="section">
+            <h2>👥 کاربران آنلاین</h2>
+            <div id="users-container" class="users-grid">
+                <div class="user-card offline">
+                    <span>🔴 در حال جستجو...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- بخش چت -->
+        <div class="section">
+            <h2>💬 گفتگوی گروهی</h2>
+            <div id="chat-container" class="chat-container">
+                <div id="messages" class="messages">
+                    <div class="message system">
+                        به شبکه محلی خوش آمدید. منتظر پیدا شدن کاربران...
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="messageInput" placeholder="پیام شما..." disabled>
+                    <button id="sendBtn" class="btn primary" disabled>ارسال</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- دکمه نصب PWA -->
+        <div id="installPrompt" class="install-prompt" style="display: none;">
+            <span>📱 نصب برنامه روی صفحه اصلی</span>
+            <button id="installBtn" class="btn small">نصب</button>
+        </div>
+    </div>
+        <!-- فوتر با نام سازنده -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>ساخته شده با ❤️ توسط <strong>طاها قاسمی</strong></p>
+            <p>© ۱۴۰۴ - تمامی حقوق محفوظ است</p>
+        </div>
+    </footer>
+
+    <!-- کتابخانه‌ها -->
+    <script src="libs/peerjs.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
